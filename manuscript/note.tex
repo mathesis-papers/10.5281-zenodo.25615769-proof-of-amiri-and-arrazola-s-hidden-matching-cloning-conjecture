@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of Amiri and Arrazola's hidden matching cloning conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Mean marginal fidelity; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Amiri and Arrazola's hidden matching\\cloning conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By computing the spectrum of the performance operator, we prove
+Amiri and Arrazola's conjecture (arXiv:1610.06345v1, Eq.~(21),
+pp.~8--9) that the mean marginal fidelity of two outputs from one
+uniformly random hidden matching state is at most $1/2+1/n$.
+The bound holds for every $n\ge2$, even conditional on success.
+For independent uniform inputs in even dimension, the expected
+error fraction on the next pair of fresh uniform matching tests is
+at least $(n-2)/(4(n-1))$ given any earlier history of positive probability.
+\end{abstract}
+
+\section{The fidelity bound}
+
+Amiri and Arrazola state $\overline F\le 1/2+1/n$,
+\textquotedblleft which we have verified numerically for $n\le 14$
+and we conjecture holds for any $n$\textquotedblright~\cite[pp.~8--9,
+Eq.~(21)]{AA}. Their game uses even $n$ for perfect matchings
+\cite[pp.~2--3]{AA}. A uniform string $x\in\{0,1\}^n$ specifies
+the unit vector with entries $(-1)^{x_i}/\sqrt n$, and the score
+averages its overlaps with the two reduced output states
+\cite[p.~7, Eqs.~(4), (11)]{AA}. Kumar retains the same cutoff
+\cite[p.~17, Eq.~(33)]{K}. We evaluate the norm in
+\cite[p.~8, Eq.~(20)]{AA} for every $n\ge2$ by grouping triples
+according to which indices occur an odd number of times.
+
+A successful outcome of a quantum operation is represented by a
+completely positive trace-nonincreasing map. Its output trace is
+the probability of success, which can depend on the input.
+
+\begin{theorem}\label{main}
+Let $s\in\{-1,1\}^n$ be random, $n\ge2$, with
+$\mathbb E\prod_{i\in A}s_i=0$ for every subset $A$ of
+$\{1,\ldots,n\}$ of size two or four. Set $u=s/\sqrt n$, $P=uu^*$
+and $H=\mathbb C^n$. Let $\Psi$ be a completely positive
+trace-nonincreasing linear map from operators on $H$ to operators on
+$H\otimes H$. Write $\eta=\operatorname{Tr}_2\Psi(P)$ and
+$\tau=\operatorname{Tr}_1\Psi(P)$ for the unnormalized marginals.
+If $p=\mathbb E\operatorname{Tr}\Psi(P)>0$, the mean marginal
+fidelity conditional on success satisfies
+\[
+ \overline F=\frac{\mathbb E[u^*\eta u+u^*\tau u]}{2p}
+ \le \frac12+\frac1n .
+\]
+\end{theorem}
+
+For each input of positive success probability the normalization
+of its output cancels the same factor in its conditional weight.
+This explains the single denominator $p$. Uniform signs meet the
+moment conditions by flipping one sign in $A$. Taking a channel gives
+$p=1$ and proves the conjecture.
+
+\newpage
+\section{The spectrum}
+
+With $E_{ij}$ the matrix units and $I$ the identity on $H$, use
+the input-first Choi matrix and the operator of
+\cite[p.~8, Eqs.~(12)--(17)]{AA} with the given sign distribution,
+\[
+ J=\sum_{i,j=1}^n E_{ij}\otimes\Psi(E_{ij}),\qquad
+ Q=\tfrac12\mathbb E[P\otimes P\otimes I+P\otimes I\otimes P],
+ \qquad L=2n^2 Q.
+\]
+Complete positivity gives $J\ge0$ by applying
+$\mathrm{id}\otimes\Psi$ to the outer product of $\sum_i e_i\otimes e_i$
+with itself, where $e_i$ are the standard basis vectors.
+Since $\mathbb E P=I/n$, we have $p=\operatorname{Tr}J/n$.
+Real symmetry gives $\operatorname{Tr}(PE_{ij})=P_{ij}$, hence
+$\operatorname{Tr}[(P\otimes P\otimes I)J]
+=\operatorname{Tr}[(P\otimes I)\Psi(P)]=u^*\eta u$.
+Exchanging outputs supplies the other term. Thus
+\begin{equation}\label{trace}
+ \overline F=\frac{\operatorname{Tr}(QJ)}p
+ =\frac{\operatorname{Tr}(LJ)}{2n\operatorname{Tr}J}.
+\end{equation}
+
+Our project's public ``Ordinary proof outline'' (31 October 2026,
+steps~2--4) gives the parity decomposition, both singleton spectra
+and the $n+2$ bound. We complete the table by diagonalizing the
+six-cycle on each three-index block.
+
+\begin{proposition}\label{spectrum}
+For an integer $n\ge2$, let $L$ be the matrix indexed by
+$\{1,\dots,n\}^3$ with entries
+\[
+ L_{abc,ijk}=\delta_{ck} h(a,b,i,j)+\delta_{bj}h(a,c,i,k),
+\]
+where $\delta$ is the Kronecker delta and $h$ is one if every index
+occurs an even number of times in its four arguments, zero otherwise.
+Its spectrum is the multiset union in the table.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Eigenvalues in one copy & Number of copies\\
+\midrule
+$n+2,\ n,\ 2,\ 0$ & $n$\\
+$3,\ 1,\ 0$ & $n(n-2)$\\
+$4,\ 3,\ 3,\ 1,\ 1,\ 0$ & $\binom n3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+For a vector $v$, the first summand contributes $\sum_i v_{iic}$ to
+$(Lv)_{abc}$ if $a=b$, and $v_{abc}+v_{bac}$ otherwise. The second
+contributes $\sum_i v_{ibi}$ if $a=c$, and $v_{abc}+v_{cba}$ otherwise. Thus each
+nonzero entry preserves the set of indices of odd multiplicity.
+
+For a fixed set of three distinct indices the six permutations
+form a cycle under the two swaps. Indeed, alternating the swaps
+visits all six permutations before returning to the start.
+On this cycle $L$ is twice the identity plus the adjacency matrix.
+The six Fourier modes give $2+2\cos(2\pi k/6)$ for $0\le k<6$,
+the last row of the table.
+
+For a singleton $\{r\}$ write the coordinates of a vector as
+$t=v_{rrr}$ and $x_i=v_{iir}$, $y_i=v_{iri}$, $z_i=v_{rii}$
+for $i\ne r$. Put $X=\sum_i x_i$, $Y=\sum_i y_i$, summing over
+these $n-1$ indices. Primes denote the coordinates after applying $L$.
+The row rule gives
+\[
+\begin{aligned}
+ t'&=2t+X+Y, & z_i'&=2z_i+x_i+y_i,\\
+ x_i'&=t+X+x_i+z_i, & y_i'&=t+Y+y_i+z_i.
+\end{aligned}
+\]
+Split each list into constant and zero-sum parts. For each basis
+vector of the zero-sum subspace of $\mathbb C^{n-1}$, the coefficients
+of $x,y,z$ along it transform by the matrix
+\[
+ M=\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}.
+\]
+The eigenvectors $(1,1,2),(1,-1,0),(1,1,-1)$ of $M$ have eigenvalues
+$3,1,0$, giving $n-2$ copies per singleton.
+
+\newpage
+On the constant part write $x_i=x$, $y_i=y$, $z_i=z$.
+The direction $x=-y$, $t=z=0$ has eigenvalue $n$. On the
+complement $x=y$ the matrix in coordinates $(t,x,z)$ is
+\[
+ B=\begin{pmatrix}2&2(n-1)&0\\1&n&1\\0&2&2\end{pmatrix},
+ \qquad
+ \det(\lambda I_3-B)=(\lambda-2)
+ \bigl((\lambda-n)(\lambda-2)-2n\bigr).
+\]
+The bracket is $\lambda(\lambda-n-2)$. This gives the first row,
+including the repeated eigenvalue $2$ at $n=2$. The blocks account
+for $n(3n-2)+6\binom n3=n^3$ coordinates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Expanding $2n^2Q$ gives precisely the matrix in
+Proposition~\ref{spectrum}. Indeed $\mathbb E[s_as_bs_is_j]=h(a,b,i,j)$
+because cancelling repeated pairs leaves zero, two or four factors. Also $Q\ge0$ as an average of positive operators.
+The positive semidefinite matrix $L$ has largest eigenvalue $n+2$, since
+$4\le n+2$. Thus $\|Q\|_\infty=(n+2)/(2n^2)$, where the norm is
+the operator norm. In an eigenbasis of $L$ the diagonal entries of
+$J$ are nonnegative, so $\operatorname{Tr}(LJ)\le(n+2)\operatorname{Tr}J$.
+Substitution in~\eqref{trace} proves the bound.
+\end{proof}
+
+\section{Errors on independent inputs}
+
+Under their $n\le14$ cutoff, Amiri and Arrazola give the error sum
+for one game and its conditional version
+\cite[p.~3, Eq.~(2), p.~9, Eqs.~(22)--(24) and Appendix~A]{AA}.
+They adapt the teleportation argument of Croke and Kent
+\cite[p.~3, Lemma~2]{CK}. We use Theorem~\ref{main} to condition directly.
+
+\begin{corollary}\label{errors}
+Let $n\ge2$ be even and let $m\ge1$ independent inputs be pure
+states with vectors $s/\sqrt n$ in $\mathbb C^n$, each with fresh
+uniform signs $s$. A joint quantum channel on the product input returns one pair of
+$n$-dimensional outputs per input. For each pair in order, two
+verifiers each test one output using a fresh independent uniform
+choice among $n-1$ edge-disjoint perfect matchings of
+$\{1,\ldots,n\}$. On each edge $\{a,b\}$ the measurement basis
+contains $(e_a\pm e_b)/\sqrt2$, where $e_a,e_b$ are standard basis
+vectors. The sign opposite to $s_as_b$ counts as an error.
+
+Let $D_i$ be half the number of errors on pair $i$, and
+$\mathcal H_{i-1}$ the record of earlier inputs, test choices and
+outcomes. Then, almost surely,
+\[
+ \mathbb E[D_i\mid\mathcal H_{i-1}]\ge d_n
+ :=\frac{n-2}{4(n-1)} .
+\]
+For any $\epsilon>0$, the probability that both verifiers have
+error fractions at most $d_n-\epsilon$ is at most
+$\exp(-2m\epsilon^2)$.
+\end{corollary}
+
+\begin{proof}
+Croke and Kent use a conditional positive operator for BB84
+\cite[p.~4, Note~2, Eq.~(12)]{CK}. Here we need the two outputs.
+Fix a history of positive probability. Insert the earlier inputs,
+average over the later ones and apply the joint channel. Select the
+recorded outcomes for the earlier test choices and trace out all but
+pair $i$. This map is completely positive and trace-nonincreasing.
+The earlier inputs and choices leave the current prior uniform by
+independence. Outcome selection weights it by the trace of the map's
+output, exactly as in Theorem~\ref{main}.
+
+For the current vector $u=s/\sqrt n$, averaging the error projectors
+over matchings gives the effect of \cite[pp.~7, 15, Eqs.~(8), (46)]{AA},
+\[
+ \frac{1}{2(n-1)}\sum_{a<b}(e_a-s_as_b e_b)(e_a-s_as_b e_b)^*
+ =\frac{n}{2(n-1)}(I-uu^*).
+\]
+Indeed each edge occurs once, giving diagonal $1/2$ and off-diagonal
+entries $-s_as_b/(2(n-1))$. Thus the conditional mean is
+$n(1-\overline F)/(2(n-1))\ge d_n$ by Theorem~\ref{main}.
+
+Put $\mu_i=\mathbb E[D_i\mid\mathcal H_{i-1}]\ge d_n$.
+Since $0\le D_i\le1$, Hoeffding's lemma \cite{H} applied conditionally
+\cite[Lemma~2.2.1 and Eqs.~(2.2.32)--(2.2.34)]{RS} gives, for $t>0$,
+\[
+ \mathbb E[e^{-tD_i}\mid\mathcal H_{i-1}]
+ \le e^{-t\mu_i+t^2/8}\le e^{-td_n+t^2/8}.
+\]
+Both small error fractions imply $\sum_iD_i\le m(d_n-\epsilon)$.
+Iterating the conditional bound and applying Markov's inequality
+to $e^{-t\sum_iD_i}$ gives probability at most
+$\exp(m(t^2/8-t\epsilon))=\exp(-2m\epsilon^2)$ at $t=4\epsilon$.
+\end{proof}
+
+The threshold $d_n=1/4-1/(4(n-1))$ tends to $1/4$ for these paired
+tests. The protocol in \cite[pp.~4--6, 9]{AA} also involves register
+updates, auxiliary verifications and sampling different subsets.
+The corollary concerns a fixed list of paired tests on fresh inputs.
+The protocol-wide $25\%$ conjecture in \cite[p.~1]{AA} requires
+control of those additional steps.
+
+\paragraph{A second error convention.}
+Kumar \cite[pp.~16--17, Eqs.~(31)--(35)]{K} uses error probabilities
+$(1-F)/2$ and $(1-G)/2$ for two mean marginal fidelities $F,G$.
+
+\begin{corollary}\label{kumar}
+Let $n\ge2$ be an integer, $u$ uniform on
+$\{-1/\sqrt n,1/\sqrt n\}^n$, and $\eta,\tau$ the marginals of
+the output of any quantum channel from $\mathbb C^n$ to
+$\mathbb C^n\otimes\mathbb C^n$ on $uu^*$. Put
+$p_1=(1-\mathbb E[u^*\eta u])/2$ and
+$p_2=(1-\mathbb E[u^*\tau u])/2$. Then
+$p_1+p_2\ge 1/2-1/n$ and $\max(p_1,p_2)\ge1/4-1/(2n)$.
+\end{corollary}
+\begin{proof}
+The sum is $1-\overline F$, so Theorem~\ref{main} applies.
+The maximum is at least half the sum.
+\end{proof}
+
+\paragraph{Formal scope.}
+The \href{https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean}{Lean file for the hidden matching bound}
+proves \texttt{claim} in \texttt{result} for uniform binary strings,
+even $n\ge2$ and trace-preserving channels. It bounds the quadratic
+form by weighted row sums. The full spectrum, the extension to both
+parities and moment-matched signs, conditioning on success and the
+two error estimates have written proofs above. Direct enumeration
+of uniform signs in dimensions $2$ through $8$ also confirms the
+matrix entries and the row rules in Proposition~\ref{spectrum}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AA} Ryan Amiri and Juan Miguel Arrazola,
+\emph{Quantum money with nearly optimal error tolerance},
+\href{https://doi.org/10.1103/PhysRevA.95.062334}{Phys. Rev. A
+\textbf{95}, 062334 (2017)}.
+Equation numbers follow \href{https://arxiv.org/pdf/1610.06345v1}{arXiv:1610.06345v1}.
+\bibitem{K} Niraj Kumar, \emph{Practically feasible robust quantum money
+with classical verification},
+\href{https://arxiv.org/pdf/1908.04114v5}{arXiv:1908.04114v5} (2019).
+Journal version in \href{https://doi.org/10.3390/cryptography3040026}{Cryptography
+\textbf{3}, 26 (2019)}.
+\bibitem{CK} Sarah Croke and Adrian Kent,
+\emph{Security Details for Bit Commitment by Transmitting Measurement Outcomes},
+\href{https://arxiv.org/pdf/1208.1458v1}{arXiv:1208.1458v1} (2012).
+Journal version in \href{https://doi.org/10.1103/PhysRevA.86.052309}{Phys. Rev. A
+\textbf{86}, 052309 (2012)}.
+\bibitem{H} Wassily Hoeffding,
+\emph{Probability Inequalities for Sums of Bounded Random Variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}{J. Amer. Stat. Assoc.
+\textbf{58}, 13--30 (1963)}.
+\bibitem{RS} Maxim Raginsky and Igal Sason,
+\emph{Concentration of Measure Inequalities in Information Theory,
+Communications and Coding},
+\href{https://arxiv.org/pdf/1212.4663v8}{arXiv:1212.4663v8} (2015).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:amiri-arrazola-hidden-matching-cloning:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "73e6ee5eb8267b9a8084c48bd94bc23a7318841d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean"
+      },
+      "lineage": "collected:amiri-arrazola-hidden-matching-cloning:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "amiri-arrazola-hidden-matching-cloning",
+      "scope": "in_scope",
+      "statement": "Let $s\\in\\{-1,1\\}^n$ be random, $n\\ge2$, with\n$\\mathbb E\\prod_{i\\in A}s_i=0$ for every subset $A$ of\n$\\{1,\\ldots,n\\}$ of size two or four. Set $u=s/\\sqrt n$, $P=uu^*$\nand $H=\\mathbb C^n$. Let $\\Psi$ be a completely positive\ntrace-nonincreasing linear map from operators on $H$ to operators on\n$H\\otimes H$. Write $\\eta=\\operatorname{Tr}_2\\Psi(P)$ and\n$\\tau=\\operatorname{Tr}_1\\Psi(P)$ for the unnormalized marginals.\nIf $p=\\mathbb E\\operatorname{Tr}\\Psi(P)>0$, the mean marginal\nfidelity conditional on success satisfies\n\\[\n \\overline F=\\frac{\\mathbb E[u^*\\eta u+u^*\\tau u]}{2p}\n \\le \\frac12+\\frac1n .\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Amiri and Arrazola's hidden matching cloning conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "amiri-arrazola-hidden-matching-cloning"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:amiri-arrazola-hidden-matching-cloning:3:s2",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "73e6ee5eb8267b9a8084c48bd94bc23a7318841d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean"
+      },
+      "lineage": "collected:amiri-arrazola-hidden-matching-cloning:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "amiri-arrazola-hidden-matching-cloning",
+      "scope": "in_scope",
+      "statement": "For an integer $n\\ge2$, let $L$ be the matrix indexed by\n$\\{1,\\dots,n\\}^3$ with entries\n\\[\n L_{abc,ijk}=\\delta_{ck} h(a,b,i,j)+\\delta_{bj}h(a,c,i,k),\n\\]\nwhere $\\delta$ is the Kronecker delta and $h$ is one if every index\noccurs an even number of times in its four arguments, zero otherwise.\nIts spectrum is the multiset union in the table.\n\\begin{center}\n\\begin{tabular}{@{}lc@{}}\n\\toprule\nEigenvalues in one copy & Number of copies\\\\\n\\midrule\n$n+2,\\ n,\\ 2,\\ 0$ & $n$\\\\\n$3,\\ 1,\\ 0$ & $n(n-2)$\\\\\n$4,\\ 3,\\ 3,\\ 1,\\ 1,\\ 0$ & $\\binom n3$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Amiri and Arrazola's hidden matching cloning conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "amiri-arrazola-hidden-matching-cloning"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:amiri-arrazola-hidden-matching-cloning:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "73e6ee5eb8267b9a8084c48bd94bc23a7318841d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean"
+      },
+      "lineage": "collected:amiri-arrazola-hidden-matching-cloning:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "amiri-arrazola-hidden-matching-cloning",
+      "scope": "in_scope",
+      "statement": "Let $n\\ge2$ be even and let $m\\ge1$ independent inputs be pure\nstates with vectors $s/\\sqrt n$ in $\\mathbb C^n$, each with fresh\nuniform signs $s$. A joint quantum channel on the product input returns one pair of\n$n$-dimensional outputs per input. For each pair in order, two\nverifiers each test one output using a fresh independent uniform\nchoice among $n-1$ edge-disjoint perfect matchings of\n$\\{1,\\ldots,n\\}$. On each edge $\\{a,b\\}$ the measurement basis\ncontains $(e_a\\pm e_b)/\\sqrt2$, where $e_a,e_b$ are standard basis\nvectors. The sign opposite to $s_as_b$ counts as an error.\n\nLet $D_i$ be half the number of errors on pair $i$, and\n$\\mathcal H_{i-1}$ the record of earlier inputs, test choices and\noutcomes. Then, almost surely,\n\\[\n \\mathbb E[D_i\\mid\\mathcal H_{i-1}]\\ge d_n\n :=\\frac{n-2}{4(n-1)} .\n\\]\nFor any $\\epsilon>0$, the probability that both verifiers have\nerror fractions at most $d_n-\\epsilon$ is at most\n$\\exp(-2m\\epsilon^2)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Amiri and Arrazola's hidden matching cloning conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "amiri-arrazola-hidden-matching-cloning"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:amiri-arrazola-hidden-matching-cloning:3:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "73e6ee5eb8267b9a8084c48bd94bc23a7318841d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean"
+      },
+      "lineage": "collected:amiri-arrazola-hidden-matching-cloning:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "amiri-arrazola-hidden-matching-cloning",
+      "scope": "in_scope",
+      "statement": "Let $n\\ge2$ be an integer, $u$ uniform on\n$\\{-1/\\sqrt n,1/\\sqrt n\\}^n$, and $\\eta,\\tau$ the marginals of\nthe output of any quantum channel from $\\mathbb C^n$ to\n$\\mathbb C^n\\otimes\\mathbb C^n$ on $uu^*$. Put\n$p_1=(1-\\mathbb E[u^*\\eta u])/2$ and\n$p_2=(1-\\mathbb E[u^*\\tau u])/2$. Then\n$p_1+p_2\\ge 1/2-1/n$ and $\\max(p_1,p_2)\\ge1/4-1/(2n)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Amiri and Arrazola's hidden matching cloning conjecture",
+      "toolchain": null,
+      "version": 3,
+      "work": "amiri-arrazola-hidden-matching-cloning"
+    }
+  ]
+}

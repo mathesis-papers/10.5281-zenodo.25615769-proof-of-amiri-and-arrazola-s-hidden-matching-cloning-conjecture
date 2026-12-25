@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 75164,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "78926c95357d72e961527fcf4978ee1366222e51eabde33bc21944ef55f58359",
+      "sha256": "78926c95357d72e961527fcf4978ee1366222e51eabde33bc21944ef55f58359"
+    },
+    "source": {
+      "bytes": 6710,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "df8a361bcb19cbd4cadcefeed8c248826402f12c2e79861b1c382ee25a1304b4",
+      "sha256": "df8a361bcb19cbd4cadcefeed8c248826402f12c2e79861b1c382ee25a1304b4"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "By computing the spectrum of the performance operator, we prove Amiri and Arrazola’s conjecture (arXiv:1610.06345v1, Eq. (21), pp. 8–9) that the mean marginal fidelity of two outputs from one uniformly random hidden matching state is at most 1/2 + 1/n. The bound holds for every n ≥ 2, even conditional on success. For independent uniform inputs in even dimension, the expected error fraction on the next pair of fresh uniform matching tests is at least (n − 2)/(4(n − 1)) given any earlier history of positive probability.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "73e6ee5eb8267b9a8084c48bd94bc23a7318841d",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/73e6ee5eb8267b9a8084c48bd94bc23a7318841d/D5/S3/Quantum/QuantumChannels/AmiriArrazolaHiddenMatchingCloningBound.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 75164,
+      "sha256": "78926c95357d72e961527fcf4978ee1366222e51eabde33bc21944ef55f58359",
+      "url": "/api/v1/collected-papers/amiri-arrazola-hidden-matching-cloning/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T22:51:02.548539209Z",
+    "record": "amiri-arrazola-hidden-matching-cloning",
+    "repository_name": "10.5281-zenodo.25615769-proof-of-amiri-and-arrazola-s-hidden-matching-cloning-conjecture",
+    "source": {
+      "bytes": 6710,
+      "sha256": "df8a361bcb19cbd4cadcefeed8c248826402f12c2e79861b1c382ee25a1304b4",
+      "url": "/api/v1/collected-papers/amiri-arrazola-hidden-matching-cloning/files/source?version=3"
+    },
+    "title": "Proof of Amiri and Arrazola's hidden matching cloning conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T22:51:02.548539209Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "amiri-arrazola-hidden-matching-cloning"
+  }
+}
